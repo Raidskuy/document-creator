@@ -1,26 +1,535 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --foreground: #0f172a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* TipTap editor */
+.doc-editor-root,
+.doc-editor-root .tiptap {
+  height: 100%;
+  overflow: hidden;
+}
+
+.doc-editor-content {
+  font-family: "Aptos", "Segoe UI", Calibri, "Helvetica Neue", Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.5;
+  color: #111;
+  height: 100%;
+  overflow: hidden;
+  white-space: pre-wrap;
+  tab-size: 2cm;
+  -moz-tab-size: 2cm;
+}
+
+.doc-editor-content h1 {
+  font-size: 18pt;
+  font-weight: bold;
+  margin: 0.5em 0;
+}
+
+.doc-editor-content h2 {
+  font-size: 14pt;
+  font-weight: bold;
+  margin: 0.5em 0;
+}
+
+.doc-editor-content h3 {
+  font-size: 12pt;
+  font-weight: bold;
+  margin: 0.4em 0;
+}
+
+.doc-editor-content p {
+  margin: 0.25em 0;
+}
+
+.doc-editor-content ul,
+.doc-editor-content ol {
+  padding-left: 1.5em;
+  margin: 0.5em 0;
+}
+
+/* Tabel di editor & preview — geser garis seperti Word */
+.doc-editor-content table,
+.prose-doc table,
+.doc-table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.doc-editor-content table[data-col-widths-pinned='true'],
+.prose-doc table[data-col-widths-pinned='true'],
+.doc-editor-content table.doc-borderless-table[data-col-widths-pinned='true'],
+.doc-editor-content table[data-table-variant='borderless'][data-col-widths-pinned='true'] {
+  width: auto;
+  max-width: 100%;
+}
+
+body.doc-col-resizing .doc-editor-content table td,
+body.doc-col-resizing .doc-editor-content table th {
+  min-width: 0 !important;
+}
+
+.doc-editor-content .tableWrapper {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 2rem;
+  margin: 0.5em 0;
+  position: relative;
+  overflow: hidden;
+  resize: none;
+  line-height: 1.5;
+  vertical-align: top;
+}
+
+.doc-editor-content .tableWrapper table {
+  line-height: 1.5;
+}
+
+.doc-editor-content .tableWrapper::after {
+  display: none;
+}
+
+.doc-editor-content .tableWrapper--borderless {
+  overflow: hidden !important;
+  resize: none !important;
+}
+
+.doc-editor-content .tableWrapper--borderless::after {
+  display: none !important;
+}
+
+.doc-editor-content td,
+.doc-editor-content th,
+.prose-doc td,
+.prose-doc th {
+  border: 1px solid #1e293b;
+  padding: 4px 6px;
+  vertical-align: top;
+  min-width: 36px;
+  position: relative;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+  box-sizing: border-box;
+  background: transparent;
+  line-height: 1.5;
+  height: auto;
+}
+
+/* Tabel tanpa garis — Label ： Nilai (titik dua sejajar, teks wrap) */
+.doc-borderless-table,
+.doc-editor-content table.doc-borderless-table,
+.doc-editor-content table[data-table-variant='borderless'],
+.prose-doc table.doc-borderless-table,
+.prose-doc table[data-table-variant='borderless'] {
+  width: 100%;
+  border-collapse: collapse;
+  border: none;
+  font-family: "Aptos", "Segoe UI", Calibri, "Helvetica Neue", Arial, sans-serif;
+  font-size: 10.5pt;
+  color: #111;
+  table-layout: fixed;
+  margin: 0.35em 0;
+  line-height: 1.5;
+}
+
+.doc-borderless-table td,
+.doc-borderless-table th,
+.doc-editor-content table.doc-borderless-table td,
+.doc-editor-content table.doc-borderless-table th,
+.doc-editor-content table[data-table-variant='borderless'] td,
+.doc-editor-content table[data-table-variant='borderless'] th,
+.prose-doc table.doc-borderless-table td,
+.prose-doc table.doc-borderless-table th,
+.prose-doc table[data-table-variant='borderless'] td,
+.prose-doc table[data-table-variant='borderless'] th {
+  vertical-align: top;
+  border: none !important;
+  background: transparent !important;
+  padding: 4px 8px;
+  min-width: 0;
+  box-shadow: none;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.doc-editor-content table.doc-borderless-table td,
+.doc-editor-content table.doc-borderless-table th,
+.doc-editor-content table[data-table-variant='borderless'] td,
+.doc-editor-content table[data-table-variant='borderless'] th {
+  min-width: 0 !important;
+}
+
+.doc-borderless-table .col-label-1 {
+  min-width: 0;
+  width: auto;
+  white-space: nowrap;
+}
+
+.doc-borderless-table .col-colon {
+  min-width: 0;
+  width: auto;
+  text-align: center;
+  white-space: nowrap;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.doc-borderless-table .col-label-2 {
+  min-width: 0;
+  width: auto;
+  white-space: nowrap;
+}
+
+.doc-borderless-table.st-biodata-grid > tbody > tr > td {
+  padding: 0 0 4px 0;
+}
+
+.doc-borderless-table.st-field-inner td {
+  padding: 0 4px 0 0;
+}
+
+.doc-borderless-table.st-field-inner td.col-colon {
+  padding: 0 2px;
+}
+
+.doc-editor-content table.doc-borderless-table td::before,
+.doc-editor-content table.doc-borderless-table th::before,
+.doc-editor-content table[data-table-variant='borderless'] td::before,
+.doc-editor-content table[data-table-variant='borderless'] th::before {
+  display: none;
+}
+
+.doc-editor-content table.doc-borderless-table .doc-bl-label {
+  white-space: nowrap;
+}
+
+.doc-editor-content table.doc-borderless-table .doc-bl-colon {
+  white-space: nowrap;
+  text-align: center;
+}
+
+.doc-editor-content table.doc-borderless-table .doc-bl-value {
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Paragraf di dalam sel — wrap normal, bukan pre-wrap */
+.doc-editor-content table p,
+.doc-editor-content table li,
+.prose-doc table p,
+.prose-doc table li {
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+/* Garis vertikal antar kolom — drag langsung di tepi sel */
+/* Handle geser kolom — TipTap / prosemirror-tables */
+.doc-editor-content .column-resize-handle {
+  background-color: #2563eb;
+  bottom: 0;
+  pointer-events: auto;
+  position: absolute;
+  right: -7px;
+  top: 0;
+  width: 14px;
+  cursor: col-resize;
+  z-index: 40;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.doc-editor-content td:hover .column-resize-handle,
+.doc-editor-content th:hover .column-resize-handle,
+.doc-editor-content .resize-cursor .column-resize-handle,
+.doc-editor-content .column-resize-handle:active {
+  opacity: 0.9;
+}
+
+.doc-editor-content .resize-cursor,
+.doc-editor-content.resize-cursor {
+  cursor: col-resize !important;
+}
+
+.doc-editor-content .resize-cursor * {
+  cursor: col-resize !important;
+}
+
+.doc-editor-content table.doc-borderless-table .column-resize-handle {
+  background-color: #7c3aed;
+}
+
+.doc-editor-content td.doc-col-resize-active,
+.doc-editor-content th.doc-col-resize-active {
+  background: rgba(37, 99, 235, 0.05);
+  box-shadow: inset -2px 0 0 #2563eb;
+}
+
+body.doc-col-resizing,
+body.doc-col-resizing * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+.doc-editor-content table.doc-borderless-table td.doc-col-resize-active,
+.doc-editor-content table.doc-borderless-table th.doc-col-resize-active {
+  box-shadow: inset -2px 0 0 #7c3aed;
+}
+
+.doc-editor-content td.doc-table-edge-resize-active,
+.doc-editor-content th.doc-table-edge-resize-active {
+  box-shadow: inset -3px 0 0 #dc2626;
+}
+
+/* Handle geser tinggi baris (bawah sel) */
+.doc-editor-content td::before,
+.doc-editor-content th::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 10px;
+  cursor: row-resize;
+  z-index: 12;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.doc-editor-content tr:hover td::before,
+.doc-editor-content tr:hover th::before,
+.doc-editor-content .row-resize-active td::before,
+.doc-editor-content .row-resize-active th::before {
+  opacity: 1;
+  background: linear-gradient(to bottom, transparent, rgba(37, 99, 235, 0.45));
+}
+
+.doc-editor-content th,
+.prose-doc th {
+  background: transparent;
+  font-weight: bold;
+}
+
+/* Selected cell */
+.doc-editor-content .selectedCell::after {
+  background: rgba(59, 130, 246, 0.12);
+  content: '';
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+
+.doc-editor-content .doc-margin-guide,
+.doc-margin-guide {
+  border: 1px dashed rgba(148, 163, 184, 0.55);
+  border-radius: 1px;
+}
+.doc-editor-content .template-var,
+.doc-rendered .template-var {
+  background: #ede9fe;
+  color: #5b21b6;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.95em;
+}
+
+.doc-editor-content .is-empty::before {
+  color: #94a3b8;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Rendered / preview */
+.prose-doc {
+  font-family: "Aptos", "Segoe UI", Calibri, "Helvetica Neue", Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.5;
+  color: #111;
+}
+
+.prose-doc h1 {
+  font-size: 18pt;
+  font-weight: bold;
+}
+
+.prose-doc h2 {
+  font-size: 14pt;
+  font-weight: bold;
+}
+
+.prose-doc h3 {
+  font-size: 12pt;
+  font-weight: bold;
+}
+
+.prose-doc p {
+  margin: 0.25em 0;
+  white-space: pre-wrap;
+  tab-size: 2cm;
+  -moz-tab-size: 2cm;
+}
+
+.prose-doc table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  line-height: 1.5;
+}
+
+.prose-doc td,
+.prose-doc th {
+  border: 1px solid #000;
+  padding: 4px 6px;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  line-height: 1.5;
+  vertical-align: top;
+}
+
+.prose-doc table.doc-borderless-table td,
+.prose-doc table.doc-borderless-table th,
+.prose-doc table[data-table-variant='borderless'] td,
+.prose-doc table[data-table-variant='borderless'] th {
+  border: none !important;
+  padding: 0 0 3px 0;
+  background: transparent !important;
+}
+
+/* Print */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #document-print-area,
+  #document-print-area * {
+    visibility: visible !important;
+  }
+
+  #document-print-area {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    transform: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: white !important;
+  }
+
+  #document-print-area .doc-paper-wrapper {
+    margin-bottom: 0 !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  #document-print-area .doc-paper-page {
+    transform: none !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+    margin: 0 auto !important;
+    overflow: visible !important;
+  }
+
+  #document-print-area .doc-editor-root,
+  #document-print-area .tiptap {
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  #document-print-area .doc-paper-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  #document-print-area .doc-margin-guide {
+    display: none !important;
+  }
+
+  #document-print-area .doc-paper-wrapper > p,
+  .document-pages-stack > p {
+    display: none !important;
+  }
+
+  /* Hilangkan UI resize/scroll tabel saat cetak */
+  #document-print-area .tableWrapper {
+    display: block !important;
+    overflow: visible !important;
+    resize: none !important;
+  }
+
+  #document-print-area .tableWrapper::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  #document-print-area .column-resize-handle,
+  #document-print-area .selectedCell::after {
+    display: none !important;
+  }
+
+  #document-print-area td::before,
+  #document-print-area th::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* Tabel tanpa garis — hilangkan semua border (termasuk tabel bersarang) */
+  #document-print-area table[data-table-variant='borderless'],
+  #document-print-area table.doc-borderless-table {
+    border: none !important;
+    outline: none !important;
+  }
+
+  #document-print-area table[data-table-variant='borderless'] td,
+  #document-print-area table[data-table-variant='borderless'] th,
+  #document-print-area table.doc-borderless-table td,
+  #document-print-area table.doc-borderless-table th {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  aside,
+  header {
+    display: none !important;
+  }
 }

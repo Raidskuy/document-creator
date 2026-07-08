@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LPK Hana — Document Template Creator
 
-## Getting Started
+Sandbox Next.js untuk membuat template dokumen (selain KK) seperti docs online.
 
-First, run the development server:
+## Jalankan
 
 ```bash
+cd template-document-creator-by-king-ziddan
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3001](http://localhost:3001) (port 3001 agar tidak bentrok dengan hana-system-fe di 3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Fitur
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Editor WYSIWYG** (TipTap) — bold, heading, align, list, highlight
+- **Variabel** `{{nama_siswa}}` — sisipkan lewat tombol Variabel
+- **Ukuran kertas** — A4, A3, Letter, Legal, Folio (portrait/landscape)
+- **Margin** — atur per sisi (mm)
+- **Simpan / muat** — localStorage browser
+- **Preview** — uji isi variabel dengan data sample
+- **Ekspor JSON** — format `lpkHanaTemplateVersion: 1` untuk integrasi ke hana-system-fe nanti
+- **Impor JSON** — muat template dari file ekspor
+- **Multi-halaman** — tambah/hapus halaman, scroll seperti docs online
 
-## Learn More
+## Format ekspor (untuk LPK Hana)
 
-To learn more about Next.js, take a look at the following resources:
+```json
+{
+  "lpkHanaTemplateVersion": 1,
+  "exportedAt": "2026-06-29T...",
+  "template": {
+    "id": "...",
+    "name": "Surat Keterangan",
+    "paperSizeId": "a4-portrait",
+    "margins": { "top": 25, "right": 20, "bottom": 25, "left": 25 },
+    "html": "<p>...</p>",
+    "pages": [{ "id": "...", "html": "<p>...</p>" }],
+    "variables": ["nama_siswa", "nomor_surat"],
+    "createdAt": "...",
+    "updatedAt": "..."
+  }
+}
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Next.js 16 (App Router)
+- TipTap
+- isomorphic-dompurify
+- Tailwind CSS 4
 
-## Deploy on Vercel
+## Catatan
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Template disimpan di **localStorage** (`lpk-hana-document-templates`) — untuk production nanti bisa pindah ke API/DB.
+- Kartu Keluarga & Surat Tanggungan tetap pakai komponen React khusus di `hana-system-fe` (layout presisi).
